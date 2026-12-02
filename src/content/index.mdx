@@ -1,0 +1,63 @@
+---
+title: Documentation
+description: Small TypeScript packages for HTTP services on the Fetch API. They run on Cloudflare Workers, Node, Deno and Bun.
+template: splash
+hero:
+  title: Small packages for HTTP services on the Fetch API.
+  tagline: >-
+    A router, a middleware pipeline and a handful of hardened primitives: errors, body readers,
+    auth, logging, rate limits and retries. Each package solves one problem, can be used without
+    the others, and runs unchanged on Cloudflare Workers, Node, Deno and Bun.
+  actions:
+    - text: Quick start
+      link: /start/quick-start/
+      icon: right-arrow
+    - text: Architecture
+      link: /start/architecture/
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/edgetime-dev/edgetime
+      variant: minimal
+      icon: external
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+```ts
+import { errorHandler, HttpError } from '@edgetime/http';
+import { requestId, secureHeaders } from '@edgetime/middleware';
+import { Router } from '@edgetime/router';
+
+const app = new Router()
+  .use(requestId(), secureHeaders())
+  .get('/orders/:id', async (c) => {
+    if (c.params.id !== 'o_1') throw new HttpError(404, 'No such order');
+    return c.json({ id: c.params.id });
+  })
+  .onError(errorHandler());
+
+export default { fetch: app.fetch };
+```
+
+## What you get
+
+- **A small, strict core.** `@edgetime/router` matches requests, runs middleware, carries typed
+  per-request values and turns anything thrown into a response. About 4 kB gzipped. See
+  [`@edgetime/router`](/packages/router/).
+- **Primitives that fail closed.** Every package validates its settings when it is created,
+  bounds what it reads and holds, and refuses the request when a guard's callback throws. See
+  [Security defaults](/guides/security/).
+- **Portable by construction.** Packages ask for the methods they call, not a vendor's types, so
+  a Cloudflare binding, a Node implementation and a test double all fit. See
+  [Patterns](/start/patterns/).
+- **No framework to grow out of.** Features are middleware, providers and extensions on public
+  methods, written the same way the packages are. See [Write an extension](/guides/extensions/).
+
+## Where to go
+
+<CardGrid>
+  <LinkCard title="Introduction" href="/start/introduction/" description="Every package, what it gives you and what it depends on." />
+  <LinkCard title="Quick start" href="/start/quick-start/" description="Install, write a router and serve it on Workers, Node, Deno or Bun." />
+  <LinkCard title="How requests are handled" href="/guides/behaviour/" description="Routing, middleware, errors and per-request state." />
+  <LinkCard title="Deploy on Workers" href="/guides/workers/" description="A composition root, bindings as ports, and redundancy behind flags." />
+</CardGrid>

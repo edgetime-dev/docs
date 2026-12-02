@@ -1,0 +1,125 @@
+/*
+ * The site's colour tokens (`--et-*`) and Starlight's colour slots written in terms of them. Edit the
+ * tokens; the slots follow. Light is the default; dark applies when the theme resolves to dark.
+ */
+:root,
+:root[data-theme="light"] {
+  --et-radius: 0.625rem;
+  --et-background: oklch(1 0 0);
+  --et-foreground: oklch(0.16 0.005 60);
+  --et-card: oklch(0.99 0.002 60);
+  --et-primary: oklch(0.21 0.005 60);
+  --et-primary-foreground: oklch(0.985 0 0);
+  --et-muted: oklch(0.965 0.004 60);
+  --et-muted-foreground: oklch(0.5 0.01 60);
+  --et-border: oklch(0.92 0.004 60);
+  --et-link: oklch(0.47 0.105 245);
+  --et-ring: var(--et-brand);
+  --et-ok: oklch(0.455 0.105 152);
+  --et-wait: oklch(0.49 0.115 62);
+  --et-bad: oklch(0.5 0.185 28);
+  --et-note: oklch(0.47 0.105 245);
+  --et-brand: oklch(0.55 0.17 42);
+  --et-brand-foreground: oklch(0.985 0 0);
+  --sl-color-black: var(--et-background);
+  --sl-color-white: var(--et-foreground);
+  --sl-color-gray-1: var(--et-foreground);
+  --sl-color-gray-2: color-mix(in oklch, var(--et-foreground) 88%, var(--et-background));
+  --sl-color-gray-3: var(--et-muted-foreground);
+  --sl-color-gray-4: color-mix(in oklch, var(--et-muted-foreground) 70%, var(--et-background));
+  --sl-color-gray-5: var(--et-border);
+  --sl-color-gray-6: var(--et-muted);
+  --sl-color-gray-7: var(--et-muted);
+  --sl-color-accent: var(--et-brand);
+  --sl-color-accent-high: color-mix(in oklch, var(--et-brand) 72%, var(--et-foreground));
+  --sl-color-accent-low: color-mix(in oklch, var(--et-brand) 14%, var(--et-background));
+  --sl-color-green: var(--et-ok);
+  --sl-color-green-high: var(--et-ok);
+  --sl-color-green-low: color-mix(in oklch, var(--et-ok) 11%, var(--et-background));
+  --sl-color-orange: var(--et-wait);
+  --sl-color-orange-high: var(--et-wait);
+  --sl-color-orange-low: color-mix(in oklch, var(--et-wait) 11%, var(--et-background));
+  --sl-color-red: var(--et-bad);
+  --sl-color-red-high: var(--et-bad);
+  --sl-color-red-low: color-mix(in oklch, var(--et-bad) 11%, var(--et-background));
+  --sl-color-blue: var(--et-note);
+  --sl-color-blue-high: var(--et-note);
+  --sl-color-blue-low: color-mix(in oklch, var(--et-note) 11%, var(--et-background));
+  --sl-color-purple: var(--et-note);
+  --sl-color-purple-high: var(--et-note);
+  --sl-color-purple-low: color-mix(in oklch, var(--et-note) 11%, var(--et-background));
+  --sl-color-text: var(--sl-color-gray-2);
+  --sl-color-text-accent: var(--et-link);
+  --sl-color-text-invert: var(--et-background);
+  --sl-color-bg: var(--et-background);
+  --sl-color-bg-nav: var(--et-background);
+  --sl-color-bg-sidebar: var(--et-background);
+  --sl-color-bg-inline-code: var(--et-muted);
+  --sl-color-bg-accent: var(--et-foreground);
+  --sl-color-hairline: var(--et-border);
+  --sl-color-hairline-light: var(--et-border);
+  --sl-color-hairline-shade: var(--et-border);
+  --sl-color-backdrop-overlay: color-mix(in oklch, var(--et-foreground) 40%, transparent);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --et-background: oklch(0.155 0.004 60);
+  --et-foreground: oklch(0.97 0.003 60);
+  --et-card: oklch(0.2 0.005 60);
+  --et-primary: oklch(0.93 0.004 60);
+  --et-primary-foreground: oklch(0.2 0.005 60);
+  --et-muted: oklch(0.26 0.006 60);
+  --et-muted-foreground: oklch(0.72 0.01 60);
+  --et-border: oklch(1 0 0 / 11%);
+  --et-link: oklch(0.76 0.1 240);
+  --et-ok: oklch(0.77 0.1 152);
+  --et-wait: oklch(0.8 0.12 75);
+  --et-bad: oklch(0.71 0.16 28);
+  --et-note: oklch(0.76 0.1 240);
+  --et-brand: oklch(0.76 0.14 52);
+  --et-brand-foreground: oklch(0.155 0.004 60);
+  --sl-color-black: var(--et-background);
+  --sl-color-white: var(--et-foreground);
+  --sl-color-gray-1: var(--et-foreground);
+  --sl-color-gray-2: color-mix(in oklch, var(--et-foreground) 88%, var(--et-background));
+  --sl-color-gray-3: var(--et-muted-foreground);
+  --sl-color-gray-4: color-mix(in oklch, var(--et-muted-foreground) 70%, var(--et-background));
+  --sl-color-gray-5: var(--et-border);
+  --sl-color-gray-6: var(--et-muted);
+  --sl-color-gray-7: var(--et-muted);
+  --sl-color-accent: var(--et-brand);
+  --sl-color-accent-high: color-mix(in oklch, var(--et-brand) 72%, var(--et-foreground));
+  --sl-color-accent-low: color-mix(in oklch, var(--et-brand) 14%, var(--et-background));
+  --sl-color-green: var(--et-ok);
+  --sl-color-green-high: var(--et-ok);
+  --sl-color-green-low: color-mix(in oklch, var(--et-ok) 11%, var(--et-background));
+  --sl-color-orange: var(--et-wait);
+  --sl-color-orange-high: var(--et-wait);
+  --sl-color-orange-low: color-mix(in oklch, var(--et-wait) 11%, var(--et-background));
+  --sl-color-red: var(--et-bad);
+  --sl-color-red-high: var(--et-bad);
+  --sl-color-red-low: color-mix(in oklch, var(--et-bad) 11%, var(--et-background));
+  --sl-color-blue: var(--et-note);
+  --sl-color-blue-high: var(--et-note);
+  --sl-color-blue-low: color-mix(in oklch, var(--et-note) 11%, var(--et-background));
+  --sl-color-purple: var(--et-note);
+  --sl-color-purple-high: var(--et-note);
+  --sl-color-purple-low: color-mix(in oklch, var(--et-note) 11%, var(--et-background));
+  --sl-color-text: var(--sl-color-gray-2);
+  --sl-color-text-accent: var(--et-link);
+  --sl-color-text-invert: var(--et-background);
+  --sl-color-bg: var(--et-background);
+  --sl-color-bg-nav: var(--et-background);
+  --sl-color-bg-sidebar: var(--et-background);
+  --sl-color-bg-inline-code: var(--et-muted);
+  --sl-color-bg-accent: var(--et-foreground);
+  --sl-color-hairline: var(--et-border);
+  --sl-color-hairline-light: var(--et-border);
+  --sl-color-hairline-shade: var(--et-border);
+  --sl-color-backdrop-overlay: color-mix(in oklch, var(--et-foreground) 40%, transparent);
+  color-scheme: dark;
+}
+:root {
+  --sl-font: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sl-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}

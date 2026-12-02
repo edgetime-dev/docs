@@ -1,0 +1,498 @@
+/*
+ * The site's look on top of Starlight. Colours come only from theme.css: Starlight's slots, plus
+ * `--et-*` for the site's own token names. Hand-written and safe to edit.
+ */
+
+:root {
+  /* A 48px header bar. */
+  --sl-nav-height: 3rem;
+  --sl-content-width: 48rem;
+  --sl-text-h1: clamp(1.75rem, 1.3rem + 1.4vw, 2.25rem);
+  --sl-text-h2: 1.375rem;
+  --sl-text-h3: 1.0625rem;
+  --sl-text-h4: 0.9375rem;
+  /* Controls are pills; panels have 24px corners. */
+  --et-pill: 999px;
+  --et-r-panel: 1.5rem;
+  --et-r-md: calc(var(--et-radius) * 0.8);
+  /* A hairline edge drawn as a shadow (cards, the API explorer pill). */
+  --et-hairline: 0 0 0 1px color-mix(in oklch, var(--et-foreground) 10%, transparent);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Browser surfaces ───────────────────────────────────────────────────── */
+
+::selection {
+  background-color: color-mix(in oklch, var(--et-brand) 22%, transparent);
+}
+
+/* Focus: the brand ring as an outline. */
+:where(a, button, summary, select, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--et-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+html {
+  scrollbar-color: var(--et-border) transparent;
+}
+
+* {
+  scrollbar-width: thin;
+}
+
+/* Every animation gets a reduced-motion alternative, written where the motion is (the
+   table of contents' rail holds still and only fades). Colour fades stay: they don't move. */
+
+.sl-markdown-content :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.sl-markdown-content :is(ul, ol) ::marker {
+  color: var(--et-muted-foreground);
+}
+
+/* ── Top bar ────────────────────────────────────────────────────────────── */
+
+/* `header.header`, not `.header`: Starlight's inner header div shares the class. */
+header.header {
+  border-bottom: 1px solid var(--et-border);
+}
+
+/* The wordmark: the mark in brand, then "edgetime", semibold, tight. */
+.site-title img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.site-title {
+  gap: 0.5rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--et-foreground);
+}
+
+/* Search reads as an input: a 32px pill on a filled ground, no border. The ground
+   is the muted step, not the input fill: muted text on the input fill is 4.4:1 in the light theme,
+   under AA for a 13px label. */
+site-search > button[data-open-modal] {
+  position: relative;
+  height: 2rem;
+  border: 1px solid transparent;
+  border-radius: var(--et-pill);
+  background: var(--et-muted);
+  color: var(--et-muted-foreground);
+  font-size: 0.8125rem;
+  box-shadow: none;
+}
+
+site-search > button[data-open-modal]:hover {
+  color: var(--et-foreground);
+}
+
+site-search kbd {
+  background: var(--et-background);
+  border-radius: 4px;
+}
+
+/* On a phone the search pill is an icon: widen what a finger can hit to 44px without growing it. */
+@media (max-width: 50rem) {
+  site-search > button[data-open-modal]::after {
+    content: "";
+    position: absolute;
+    inset: -0.375rem -0.5rem;
+  }
+}
+
+/* The header's one button: an ink fill, 32px pill. */
+.et-header-button {
+  display: inline-flex;
+  align-items: center;
+  height: 2rem;
+  padding-inline: 0.75rem;
+  border-radius: var(--et-pill);
+  background: var(--et-primary);
+  color: var(--et-primary-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.et-header-button:hover {
+  background: color-mix(in oklch, var(--et-primary) 80%, transparent);
+}
+
+starlight-theme-select select {
+  font-size: 0.8125rem;
+}
+
+/* Table of contents on a rail (TableOfContents.astro): a hairline down the entries' start, the
+   current entry's stretch of it in ink. Entries are muted until hovered or current, then ink 500. */
+starlight-toc a {
+  padding-block: 0.375rem;
+  padding-inline: calc(1rem * var(--depth) + 1.125rem) 0.5rem;
+  border-radius: 0;
+  font-size: 0.8125rem;
+  line-height: 1.375;
+  color: var(--et-muted-foreground);
+  text-decoration: none;
+  transition: color 150ms ease-out;
+}
+
+/* Room for the rail's curve where a level starts or ends. */
+starlight-toc ul ul {
+  margin-block: 0.5rem;
+}
+
+starlight-toc a:hover {
+  color: var(--et-foreground);
+}
+
+starlight-toc a:focus-visible {
+  outline-offset: -2px;
+}
+
+starlight-toc a[aria-current="true"] {
+  color: var(--et-foreground);
+  font-weight: 500;
+}
+
+mobile-starlight-toc a {
+  color: var(--et-muted-foreground);
+}
+
+mobile-starlight-toc a[aria-current="true"] {
+  color: var(--et-foreground);
+  font-weight: 500;
+}
+
+/* Starlight's check mark beside the current entry takes the text accent (the link blue); where
+   you are is ink, never a colour. */
+mobile-starlight-toc a[aria-current="true"]::after {
+  background-color: var(--et-foreground);
+}
+
+/* The right column sits on the page without a rule between it and the content. */
+.right-sidebar {
+  border-inline-start: 0;
+}
+
+/* ── Sidebar (ghost items) ──────────────────────────────────────────────── */
+
+.sidebar-content {
+  --sl-sidebar-item-padding-inline: 0.625rem;
+}
+
+.sidebar-content .large {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--et-foreground);
+}
+
+.sidebar-content a {
+  font-size: 0.875rem;
+  color: var(--et-muted-foreground);
+  border-radius: var(--et-pill);
+}
+
+.sidebar-content a:hover {
+  color: var(--et-foreground);
+}
+
+/* Where you are: the raised fill, ink and 500. */
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover,
+.sidebar-content a[aria-current="page"]:focus {
+  background: var(--et-muted);
+  color: var(--et-foreground);
+  font-weight: 500;
+}
+
+/* Under forced colours the fill is overridden: the item takes a hairline outline. */
+@media (forced-colors: active) {
+  .sidebar-content a[aria-current="page"]:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/* ── Page header ────────────────────────────────────────────────────────── */
+
+.et-page-header {
+  margin-top: 1rem;
+}
+
+.et-page-header h1 {
+  font-size: var(--sl-text-h1);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--et-foreground);
+}
+
+.et-page-header .et-lede {
+  margin-top: 0.5rem;
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--et-muted-foreground);
+}
+
+/* ── Prose ──────────────────────────────────────────────────────────────── */
+
+.sl-markdown-content {
+  line-height: 1.7;
+}
+
+/* A section opens on a hairline. Starlight wraps a heading in `.sl-heading-wrapper` for its anchor
+   link, so the rule goes on the wrapper and spans the column. */
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--et-border);
+}
+
+.sl-markdown-content > .sl-heading-wrapper.level-h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--et-foreground);
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)) {
+  margin-top: 2rem;
+  font-weight: 600;
+  color: var(--et-foreground);
+}
+
+/* Links are blue and underlined; every other colour is a status. */
+.sl-markdown-content a:not(:where(.not-content *)) {
+  color: var(--et-link);
+  text-decoration-color: color-mix(in oklch, var(--et-link) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)):hover {
+  text-decoration-color: currentColor;
+}
+
+.sl-markdown-content code:not(:where(.not-content *, pre *)) {
+  padding: 0.1em 0.35em;
+  border: 0;
+  border-radius: 4px;
+  background: var(--et-muted);
+  color: var(--et-foreground);
+  font-size: 0.875em;
+}
+
+.sl-markdown-content strong {
+  color: var(--et-foreground);
+  font-weight: 600;
+}
+
+.sl-markdown-content hr {
+  border-color: var(--et-border);
+}
+
+/* ── Tables (label-size column heads, hairline rows) ───────────────────── */
+
+.sl-markdown-content table:not(:where(.not-content *)) {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--et-border);
+  vertical-align: top;
+}
+
+.sl-markdown-content :is(th, td):first-child:not(:where(.not-content *)) {
+  padding-inline-start: 0;
+}
+
+/* Column labels: 12px 500, muted, sentence case (no uppercase). */
+.sl-markdown-content th:not(:where(.not-content *)) {
+  background: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--et-muted-foreground);
+}
+
+.sl-markdown-content tbody tr:hover {
+  background: color-mix(in oklch, var(--et-muted) 50%, transparent);
+}
+
+/* ── Callouts: a 1px tinted border and fill, never a coloured side stripe ── */
+
+.starlight-aside {
+  --et-aside: var(--et-foreground);
+  border: 1px solid color-mix(in oklch, var(--et-aside) 30%, transparent);
+  border-radius: var(--et-radius);
+  background: color-mix(in oklch, var(--et-aside) 6%, var(--et-background));
+  color: var(--sl-color-text);
+  --sl-color-asides-text-accent: var(--et-aside);
+  --sl-color-asides-border: transparent;
+}
+
+.starlight-aside--note {
+  --et-aside: var(--et-foreground);
+}
+.starlight-aside--tip {
+  --et-aside: var(--et-ok);
+}
+.starlight-aside--caution {
+  --et-aside: var(--et-wait);
+}
+.starlight-aside--danger {
+  --et-aside: var(--et-bad);
+}
+
+.starlight-aside__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ── Buttons (32–36px pills) ───────────────────────────────────────────── */
+
+.sl-link-button {
+  min-height: 2.25rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--et-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  box-shadow: none;
+}
+
+.sl-link-button.primary {
+  background: var(--et-primary);
+  border-color: transparent;
+  color: var(--et-primary-foreground);
+}
+
+.sl-link-button.primary:hover {
+  background: color-mix(in oklch, var(--et-primary) 80%, transparent);
+}
+
+.sl-link-button.secondary {
+  background: transparent;
+  border-color: var(--et-border);
+  color: var(--et-foreground);
+}
+
+.sl-link-button.secondary:hover {
+  background: var(--et-muted);
+}
+
+.sl-link-button.minimal {
+  color: var(--et-foreground);
+  padding-inline: 0.25rem;
+}
+
+/* ── Cards: a panel with a hairline ring ───────────────────────────────── */
+
+.sl-link-card,
+.card {
+  border: 0;
+  border-radius: var(--et-r-panel);
+  background: var(--et-card);
+  box-shadow: var(--et-hairline);
+}
+
+.sl-link-card:hover {
+  background: var(--et-card);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--et-foreground) 25%, transparent);
+}
+
+.sl-link-card .title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--et-foreground);
+}
+
+.sl-link-card .description {
+  font-size: 0.875rem;
+  color: var(--et-muted-foreground);
+}
+
+.pagination-links a {
+  border: 1px solid var(--et-border);
+  border-radius: var(--et-radius);
+  background: transparent;
+  box-shadow: none;
+  color: var(--et-muted-foreground);
+}
+
+.pagination-links a:hover {
+  background: var(--et-muted);
+}
+
+.pagination-links .link-title {
+  color: var(--et-foreground);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.expressive-code .frame {
+  box-shadow: none;
+}
+
+/* ── Home (splash) ──────────────────────────────────────────────────────── */
+
+.hero {
+  padding-bottom: 0.5rem;
+}
+
+.hero .stack {
+  text-align: start;
+}
+
+.hero .copy {
+  align-items: flex-start;
+}
+
+.hero .actions {
+  justify-content: flex-start;
+  gap: 0.75rem 1rem;
+}
+
+.hero h1 {
+  max-width: 22ch;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--et-foreground);
+}
+
+.hero .tagline {
+  max-width: 62ch;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--et-muted-foreground);
+}
+
+@media (min-width: 50rem) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: clamp(2.5rem, 1rem + 6vmin, 5rem) 1.5rem;
+  }
+}

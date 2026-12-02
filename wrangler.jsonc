@@ -1,0 +1,21 @@
+// edgetime.dev: a static-assets Worker with no Worker code. `pnpm build` writes dist/ and
+// `wrangler deploy` uploads it.
+//
+// Nothing here is secret. The account comes from CLOUDFLARE_ACCOUNT_ID (or `wrangler login`), and
+// a deploy authenticates with CLOUDFLARE_API_TOKEN, so neither is written in this file.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "edgetime-docs",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Served only at its custom domain, so the site has one address. To deploy a fork, change the
+  // pattern to a domain in your own account.
+  "routes": [{ "pattern": "edgetime.dev", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "dev": { "port": 8802 }
+}

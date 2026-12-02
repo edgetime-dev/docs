@@ -1,0 +1,32 @@
+{
+  "name": "edgetime-docs",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "The edgetime documentation site at edgetime.dev: Starlight, built to static files and served as a Workers static-assets Worker.",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=24.13"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-links.mjs",
+    "preview": "pnpm build && wrangler dev",
+    "deploy": "pnpm build && wrangler deploy",
+    "check-types": "astro sync && tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "wrangler": "4.169.0"
+  }
+}

@@ -1,0 +1,11 @@
+---
+/*
+ * The header's right side: one pill button, then Starlight's own social icons. Starlight has no
+ * setting for header links and SocialIcons is the one slot in its header's right group, so the link
+ * rides an override of it. The group is hidden below 50rem; the sidebar lists the same page.
+ */
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+---
+
+<a class="et-header-button" href="/start/quick-start/">Get started</a>
+<Default><slot /></Default>
