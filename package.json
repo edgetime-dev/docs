@@ -24,9 +24,9 @@
     "astro": "7.4.13"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@types/node": "24.19.4",
     "typescript": "7.0.2",
-    "wrangler": "4.169.0"
+    "wrangler": "4.171.0"
   }
 }
